@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bao fai far Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--white:#fff;--mist:#f4f4f3;--line:#dcdcda;--stone:#6f6f6c;--ink:#242423;
+--serif:"Cormorant Garamond",Georgia,serif;--sans:Jost,"Helvetica Neue",Arial,sans-serif;
+--gutter:clamp(16px,4vw,48px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--white);color:var(--ink);font:300 clamp(16px,.95rem + .2vw,18px)/1.7 var(--sans);overflow-wrap:anywhere}
+img{max-width:100%}
+header{text-align:center;padding:clamp(48px,9vw,96px) var(--gutter) clamp(36px,7vw,72px);border-bottom:1px solid var(--line)}
+h1{font:400 clamp(2.25rem,1.2rem + 5vw,5.5rem)/1.08 var(--serif);letter-spacing:.02em}
+header p{color:var(--stone);margin-top:clamp(12px,2vw,20px)}
+main{width:100%;max-width:1200px;margin:auto;padding:0 var(--gutter)}
+.dish{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:clamp(32px,6vw,64px) 0;border-bottom:1px solid var(--line)}
+.dish:last-child{border:0}
+.dish>*{min-width:0}
+figure{position:relative;width:100%;aspect-ratio:4/3;background:var(--mist);overflow:hidden}
+figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+h2{font:500 clamp(1.75rem,1.3rem + 1.6vw,2.75rem)/1.15 var(--serif)}
+.desc{color:var(--stone);margin:12px 0 24px;max-width:42ch}
+.price{font-size:clamp(1.1rem,1rem + .35vw,1.25rem);letter-spacing:.06em;border-top:1px solid var(--ink);display:inline-block;padding-top:10px;min-width:120px;max-width:100%}
+footer{background:var(--mist);text-align:center;color:var(--stone);padding:48px var(--gutter) calc(96px + env(safe-area-inset-bottom,0px))}
+.tools{position:fixed;left:12px;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;z-index:5;pointer-events:none}
+.tools button{pointer-events:auto}
+button,.upload{font:400 14px var(--sans);background:var(--white);color:var(--ink);border:1px solid var(--ink);padding:10px 16px;min-height:44px;cursor:pointer}
+@media(hover:hover){button:hover,.upload:hover{background:var(--ink);color:var(--white)}}
+.upload{position:absolute;left:12px;bottom:12px;display:none;align-items:center;z-index:1}
+.upload input{position:absolute;opacity:0;width:1px;height:1px}
+.upload:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.editing .upload{display:flex}
+.tools[hidden]{display:none}
+.editing [data-k]{outline:1px dashed var(--stone);outline-offset:4px;cursor:text}
+.editing .only,.only{display:none}
+.editing button.only{display:block}
+/* Tablets: two-column grid */
+@media(min-width:600px) and (max-width:1023px){
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,4vw,40px)}
+.dish{align-content:start}
+.dish:nth-last-child(2):nth-child(odd){border:0}
+h2{font-size:clamp(1.6rem,3.6vw,2.25rem)}
+}
+/* Landscape iPads and desktops: alternating rows */
+@media(min-width:1024px){
+.dish{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(40px,5vw,72px);align-items:center}
+.dish:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.dish:nth-child(even) figure{order:2}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 data-k>Bao fai far Restaurant</h1>
+  <p data-k>Crispy perfection & flame-grilled classics</p>
+</header>
+<main id="menu">
+  <!-- Dish 1: edit the text, or set src="photo.jpg" -->
+  <article class="dish">
+    <figure><img src="Christmas.img/Moo Krob3.jpg">
+      <label class="upload">Change photo<input type="file" accept="image/*"></label>
+    </figure>
+    <div>
+      <h2 data-k>Crispy Pork (Moo Krob)</h2>
+      <p class="desc" data-k>Pork belly with crackling skin and tender, juicy layers.</p>
+      <p class="price" data-k>₭30,000/0.1kg</p>
+    </div>
+  </article>
+  <!-- Dish 2: edit the text, or set src="photo.jpg" -->
+  <article class="dish">
+    <figure><img src="Christmas.img/French Fries2.jpg">
+      <label class="upload">Change photo<input type="file" accept="image/*"></label>
+    </figure>
+    <div>
+      <h2 data-k>French Fries Cheese</h2>
+      <p class="desc" data-k>Golden, crisp outside and soft inside, finished with sea salt.</p>
+      <p class="price" data-k>₭45,000</p>
+    </div>
+  </article>
+  <!-- Dish 3: edit the text, or set src="photo.jpg" -->
+  <article class="dish">
+    <figure><img src="Christmas.img/Kor Moo Yang.jpg">
+      <label class="upload">Change photo<input type="file" accept="image/*"></label>
+    </figure>
+    <div>
+      <h2 data-k>Grilled Pork Neck (Kor Moo Yang)</h2>
+      <p class="desc" data-k>Marinated pork neck, charcoal grilled and sliced to order ₭45,000 with rice.</p>
+      <p class="price" data-k>₭40,000/₭45,000</p>
+    </div>
+  </article>
+  <!-- Dish 4: edit the text, or set src="photo.jpg" -->
+  <article class="dish">
+    <figure><img src="Christmas.img/VSN.jpg">
+      <label class="upload">Change photo<input type="file" accept="image/*"></label>
+    </figure>
+    <div>
+      <h2 data-k>M5 BOOTH 2</h2>
+      <p class="desc" data-k>M5 Boys Club.</p>
+      <p class="price" data-k></p>
+    </div>
+  </article>
+
+</main>
+<footer><p data-k>VSN — Open December 29, 2026 only</p></footer>
+
+<div class="tools" id="tools" hidden>
+  <button class="only" id="reset">Reset</button>
+  <button class="only" id="save">Download saved copy</button>
+  <button id="edit">Edit menu</button>
+</div>
+
+
+<script>
+const KEY = "menu-edits-v2";
+const $ = q => [...document.querySelectorAll(q)];
+const texts = $("[data-k]"), photos = $("#menu img");
+const editBtn = document.getElementById("edit");
+const read = () => ({ text: texts.map(el => el.textContent.trim()), img: photos.map(i => i.getAttribute("src")) });
+const original = read(), source = JSON.stringify(original);
+
+function apply(d) {
+  texts.forEach((el, i) => el.textContent = d.text[i]);
+  photos.forEach((img, i) => img.src = d.img[i]);
+  sync();
+}
+function sync() {
+  document.title = document.querySelector("h1").textContent + " | Menu";
+  photos.forEach(img => img.alt = img.closest(".dish").querySelector("h2").textContent);
+}
+function persist() {
+  sync();
+  try { localStorage.setItem(KEY, JSON.stringify({ source, data: read() })); }
+  catch (e) { alert("The browser could not save. Use “Download saved copy” before closing."); }
+}
+function setEditing(on) {
+  document.body.classList.toggle("editing", on);
+  texts.forEach(el => el.contentEditable = on);
+  editBtn.textContent = on ? "Done editing" : "Edit menu";
+}
+
+editBtn.onclick = () => setEditing(!document.body.classList.contains("editing"));
+document.addEventListener("input", e => { if (e.target.closest("[data-k]")) persist(); });
+
+// Shrink uploaded photos so they can be saved
+document.getElementById("menu").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const target = e.target.closest("figure").querySelector("img");
+  const img = new Image();
+  img.onload = () => {
+    const scale = Math.min(1, 1200 / img.width);
+    const c = document.createElement("canvas");
+    c.width = img.width * scale;
+    c.height = img.height * scale;
+    const g = c.getContext("2d");
+    g.fillStyle = "#fff";
+    g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(img, 0, 0, c.width, c.height);
+    target.src = c.toDataURL("image/jpeg", .82);
+    URL.revokeObjectURL(img.src);
+    persist();
+  };
+  img.onerror = () => alert("That photo could not be read. Try a JPG or PNG.");
+  img.src = URL.createObjectURL(file);
+});
+
+document.getElementById("save").onclick = () => {
+  const page = document.documentElement.cloneNode(true);
+  page.querySelector("body").classList.remove("editing");
+  page.querySelector("#edit").textContent = "Edit menu";
+  page.querySelector("#tools").hidden = true;
+  page.querySelectorAll("[contenteditable]").forEach(el => el.removeAttribute("contenteditable"));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + page.outerHTML], { type: "text/html" }));
+  a.download = "index.html";
+  a.click();
+};
+
+document.getElementById("reset").onclick = () => {
+  if (!confirm("Discard the edits saved in this browser?")) return;
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  apply(original);
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY));
+  if (saved && saved.source === source) apply(saved.data);
+} catch (e) {}
+sync();
+
+// The edit button is hidden on a live website unless the address ends in #edit
+document.getElementById("tools").hidden = location.protocol.startsWith("http") && location.hash !== "#edit";
+</script>
+</body>
+</html>
